@@ -1,0 +1,14 @@
+# Usa la imagen base nginx:alpine
+FROM nginx:alpine
+
+# Copia el archivo index.html al directorio predeterminado de Nginx
+COPY ./src/index.html /usr/share/nginx/html/
+
+# Instala curl para verificar que el servidor esté funcionando (opcional)
+RUN apk add --no-cache curl
+
+# Exponer el puerto 80 para servir el contenido
+#EXPOSE 80
+
+# Comando por defecto para iniciar Nginx
+#CMD ["nginx", "-g", "daemon off;"]

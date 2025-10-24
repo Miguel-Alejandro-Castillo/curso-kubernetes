@@ -1,0 +1,16 @@
+# Use the official Go image to create a binary.
+# https://hub.docker.com/_/golang
+FROM golang:1.13 AS builder
+
+# Crear y cambiar al directorio de la aplicación
+WORKDIR /app
+
+COPY ./src/main.go ./
+
+RUN CGO_ENABLED=0 GOOS=linux GOPROXY=https://proxy.golang.org go build -o app ./main.go
+
+FROM alpine:latest
+
+COPY --from=builder /app/app .
+
+CMD ["./app"]

@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: podtest2
+  labels:
+    app: frontend
+    env: development
+spec:
+  containers:
+  - name: cont1
+    image: nginx:1.29.1-alpine
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: podtest3
+  labels:
+    app: backend
+    env: development
+spec:
+  containers:
+  - name: cont1
+    image: nginx:1.29.1-alpine
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: podtest4
+  labels:
+    app: backend
+    env: development
+spec:
+  containers:
+  - name: cont1
+    image: nginx:1.29.1-alpine
